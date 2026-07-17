@@ -5,32 +5,25 @@ import { MdArrowBack, MdArrowForward } from "react-icons/md";
 
 const projects = [
   {
-    title: "CallHQ",
-    category: "Voice AI Calling Platform",
-    tools: "Voice AI, Calling Automation, CRM Integrations",
-    image: "/images/callhq.png",
-    link: "https://callhq.ai",
+    title: "React KCT",
+    category: "Learning & Showcase Platform",
+    tools: "React.js, Node.js, MySQL, DNS Management, Google Sheets",
+    image: "/images/placeholder.webp",
+    link: "https://react.kct.ac.in",
   },
   {
-    title: "Whatsapp Automation",
-    category: "WABA Application",
-    tools: "WhatsApp Business API, Workflow Automation, Notifications",
-    image: "/images/whatsapp.png",
-    link: "https://whatsapp.callhq.ai",
+    title: "Idea Lab",
+    category: "Equipment Booking & Access Platform",
+    tools: "React.js, Tailwind CSS, Node.js, MongoDB, Express.js",
+    image: "/images/idealab.png",
+    link: "https://idealab.kct.ac.in",
   },
   {
-    title: "Broki",
-    category: "Real Estate Platform for FnB Industry",
-    tools: "Property Discovery, Lead Management, Marketplace Workflows",
-    image: "/images/broki.png",
-    link: "https://broki.in",
-  },
-  {
-    title: "Orrdr.com",
-    category: "Ecommerce Platform and Mobile App",
-    tools: "Ecommerce, Mobile Experience, Order Management",
-    image: "/images/orrdr.png",
-    link: "https://orrdr.com",
+    title: "React Fellowship",
+    category: "Real-Time Messaging Platform",
+    tools: "MongoDB, Express.js, React.js, Node.js, Socket.IO, JWT, Resend API",
+    image: "/images/react-fellowship.png",
+    link: "https://reactfellowship.kumaraguru.in",
   },
 ];
 

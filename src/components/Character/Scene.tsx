@@ -32,7 +32,10 @@ const Scene = () => {
         antialias: true,
       });
       renderer.setSize(container.width, container.height);
-      renderer.setPixelRatio(window.devicePixelRatio);
+      // Cap the device pixel ratio. Rendering at full native DPR (2x–3x on
+      // Retina/4K screens) means 4–9x the pixels every frame for no visible
+      // gain on a model this size — capping is the biggest single perf win.
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1;
       canvasDiv.current.appendChild(renderer.domElement);
@@ -106,8 +109,26 @@ const Scene = () => {
         landingDiv.addEventListener("touchstart", onTouchStart);
         landingDiv.addEventListener("touchend", onTouchEnd);
       }
+      // Only run the (expensive) render loop while the character canvas is
+      // actually on-screen and the tab is visible. Once it scrolls away or the
+      // user switches tabs there's no point burning GPU on frames nobody sees.
+      let isOnScreen = true;
+      const visibilityObserver = new IntersectionObserver(
+        ([entry]) => {
+          isOnScreen = entry.isIntersecting;
+        },
+        { threshold: 0 }
+      );
+      visibilityObserver.observe(canvasDiv.current);
+
       const animate = () => {
         requestAnimationFrame(animate);
+        if (!isOnScreen || document.hidden) {
+          // Keep the clock advancing so animations don't jump when we resume,
+          // but skip all per-frame work and the draw call.
+          clock.getDelta();
+          return;
+        }
         if (headBone) {
           handleHeadRotation(
             headBone,
@@ -128,6 +149,7 @@ const Scene = () => {
       animate();
       return () => {
         clearTimeout(debounce);
+        visibilityObserver.disconnect();
         scene.clear();
         renderer.dispose();
         window.removeEventListener("resize", () =>

@@ -45,6 +45,7 @@
   flex-shrink: 0;
   box-sizing: border-box;
   padding: 50px 0;
+  overflow: hidden;
 }
 
 .carousel-content {
@@ -56,6 +57,7 @@
 
 .carousel-info {
   flex: 1;
+  min-width: 0;
   display: flex;
   gap: 30px;
   align-items: flex-start;
@@ -109,9 +111,11 @@
 
 .carousel-image-wrapper {
   flex: 1;
+  min-width: 0;
   display: flex;
   justify-content: center;
   align-items: center;
+  overflow: hidden;
 }
 
 /* ── Navigation Arrows ── */
@@ -182,31 +186,47 @@
 
 /* ── Work Image (reused) ── */
 .work-image {
-  display: flex;
+  display: block;
   width: 100%;
-  justify-content: center;
+  min-width: 0;
 }
 
 .work-image-in {
   position: relative;
+  display: block;
+  width: 100%;
 }
 
 .work-link {
   position: absolute;
-  bottom: 10px;
-  right: 10px;
+  bottom: 12px;
+  right: 12px;
   background-color: var(--backgroundColor);
-  width: 50px;
   border-radius: 50px;
   height: 50px;
   display: flex;
   justify-content: center;
   align-items: center;
+  gap: 6px;
+  padding: 0 12px;
   font-size: 25px;
   box-shadow: 0px 0px 10px 0px rgba(255, 255, 255, 0.5),
     inset 0px 0px 10px 0px #393939;
-  transition: 0.3s;
+  transition: opacity 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  opacity: 0.85;
+  animation: work-link-pulse 2s ease-in-out infinite;
+}
+
+/* "Tap to visit" label stays collapsed until the image is hovered, then
+   slides open to invite the click/tap. */
+.work-link-text {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 500;
   opacity: 0;
+  transition: max-width 0.4s ease, opacity 0.3s ease, margin 0.4s ease;
 }
 
 .work-image a:hover {
@@ -215,6 +235,28 @@
 
 .work-image a:hover .work-link {
   opacity: 1;
+  transform: translateY(-2px);
+  box-shadow: 0px 0px 18px 0px rgba(94, 234, 212, 0.6),
+    inset 0px 0px 10px 0px #393939;
+  animation: none;
+}
+
+.work-image a:hover .work-link-text {
+  max-width: 140px;
+  opacity: 1;
+  margin-left: 4px;
+}
+
+@keyframes work-link-pulse {
+  0%,
+  100% {
+    box-shadow: 0px 0px 10px 0px rgba(255, 255, 255, 0.5),
+      inset 0px 0px 10px 0px #393939;
+  }
+  50% {
+    box-shadow: 0px 0px 18px 2px rgba(94, 234, 212, 0.55),
+      inset 0px 0px 10px 0px #393939;
+  }
 }
 
 .work-image video {
@@ -228,8 +270,11 @@
 }
 
 .work-image img {
-  max-width: 100%;
-  max-height: 400px;
+  display: block;
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  object-position: top center;
   border-radius: 8px;
 }
 
@@ -326,6 +371,6 @@
   }
 
   .work-image img {
-    max-height: 250px;
+    height: 250px;
   }
 }

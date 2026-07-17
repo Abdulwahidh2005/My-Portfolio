@@ -41,7 +41,11 @@
 .career-info-box {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 50px;
+  margin-bottom: 160px;
+}
+
+.career-info-box:last-child {
+  margin-bottom: 0;
 }
 
 .career-info-box p {

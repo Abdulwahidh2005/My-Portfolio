@@ -9,6 +9,10 @@ const Cursor = () => {
     const cursor = cursorRef.current!;
     const mousePos = { x: 0, y: 0 };
     const cursorPos = { x: 0, y: 0 };
+    // quickTo reuses a single tween instead of allocating a fresh gsap.to()
+    // every frame (60/sec), which is far cheaper and smoother.
+    const moveX = gsap.quickTo(cursor, "x", { duration: 0.1 });
+    const moveY = gsap.quickTo(cursor, "y", { duration: 0.1 });
     document.addEventListener("mousemove", (e) => {
       mousePos.x = e.clientX;
       mousePos.y = e.clientY;
@@ -18,8 +22,8 @@ const Cursor = () => {
         const delay = 6;
         cursorPos.x += (mousePos.x - cursorPos.x) / delay;
         cursorPos.y += (mousePos.y - cursorPos.y) / delay;
-        gsap.to(cursor, { x: cursorPos.x, y: cursorPos.y, duration: 0.1 });
-        // cursor.style.transform = `translate(${cursorPos.x}px, ${cursorPos.y}px)`;
+        moveX(cursorPos.x);
+        moveY(cursorPos.y);
       }
       requestAnimationFrame(loop);
     });

@@ -33,6 +33,7 @@ const WorkImage = (props: Props) => {
       >
         {props.link && (
           <div className="work-link">
+            <span className="work-link-text">Tap to visit</span>
             <MdArrowOutward />
           </div>
         )}
